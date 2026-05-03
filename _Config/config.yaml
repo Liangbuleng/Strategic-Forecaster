@@ -1,0 +1,112 @@
+# Generic sales forecasting pipeline configuration.
+#
+# Only the domain block and train.args data fields are usually edited by a
+# project user. Paths used by CFF scripts are relative to the CFF directory.
+
+paths:
+  save_dir: save
+  cache_dir: cache
+  report_out: report_out
+  data_dir: _Dataset
+  base_model_dir: Base_model
+  knowledge_base_dir: Knowledge_base
+  cff_dir: CFF
+  evidence_root: support
+
+domain:
+  industry: 通用行业
+  topic: sales forecasting demand market trend
+  queries:
+    - sales
+    - demand
+    - market trend
+    - inventory
+  support_dir: support
+  forces_file: save/industry_forces.json
+  product_term: Product
+  target_name: Sales
+
+# Generic forecasting starts with only the model stage enabled. Turn knowledge
+# stages on when the user's industry materials under support/ are ready.
+switches:
+  base_model: false
+  knowledge_base: false
+  summary_agent: false
+  train: true
+  report_agent: false
+
+rag:
+  queries:
+    - sales
+    - demand
+    - market trend
+  similarity_top_k: 2
+  role: competitor
+  all_roles: true
+
+index:
+  script: ""
+  vector_db: faiss
+  embedding_model: sentence-transformers/all-mpnet-base-v2
+  chunk_size: 500
+  chunk_overlap: 50
+  args: {}
+
+train:
+  script: run_main_new.py
+  args:
+    task_name: long_term_forecast
+    model: TimeLLM
+    data: raw_data
+    root_path: ../_Dataset/
+    data_path: rawdata.csv
+    features: M
+    target: OT
+    freq: M
+    seq_len: 12
+    label_len: 1
+    pred_len: 1
+    enc_in: 0
+    dec_in: 0
+    c_out: 0
+    train_epochs: 10
+    batch_size: 1
+    eval_batch_size: 1
+    learning_rate: 0.0001
+    llm_model: Deepseek_S
+    llm_dim: 1536
+    llm_layers: 6
+    predict_next_step: true
+    baseline_path: ""
+
+five_forces:
+  script: summary_agent_updated.py
+  output_file: save/industry_forces.json
+  plot_radar: true
+  max_retry: 3
+  args: {}
+
+report:
+  script: report_agent_updated.py
+  pred_file: save/next_step_prediction.csv
+  result_photo: save/next_step_prediction.png
+  five_json: save/industry_forces.json
+  five_txt: save/industry_forces_reasoning.txt
+  five_img: save/industry_forces_radar.png
+  output_file: market_report.md
+  export_pdf: ../report_out/market_report.pdf
+  args: {}
+
+summary_agent:
+  model: deepseek-ai/DeepSeek-R1-Distill-Qwen-7B
+  device: cuda:0
+  cache_dir: ../cache
+  max_new_tokens: 256
+  temperature: 0.7
+
+report_agent:
+  model: Qwen/Qwen2.5-7B-Instruct
+  device: cuda
+  cache_dir: ../cache
+  max_new_tokens: 2048
+  temperature: 0.3

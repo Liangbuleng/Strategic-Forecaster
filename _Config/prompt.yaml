@@ -1,0 +1,76 @@
+report_agent:
+  five_forces: |
+    你是一位产业分析专家。请基于“仅限下方语料”对【{industry}】做波特五力分析。
+
+    要求：
+    1. 逐项分析供应商议价能力、买方议价能力、潜在进入者威胁、替代品威胁、现有竞争者竞争程度。
+    2. 优先引用语料中的量化事实、时间、市场指标和企业行为。
+    3. 不展示思维链，不编造来源，不输出 Markdown。
+    4. 只输出 JSON，格式如下：
+
+    {{
+      "industry": "{industry}",
+      "five_forces": [
+        {{"force": "供应商议价能力", "summary": "一句话结论", "evidence": ["要点1 [S#]", "要点2 [S#]", "要点3 [S#]"]}},
+        {{"force": "买方议价能力", "summary": "一句话结论", "evidence": ["要点1 [S#]", "要点2 [S#]", "要点3 [S#]"]}},
+        {{"force": "潜在进入者威胁", "summary": "一句话结论", "evidence": ["要点1 [S#]", "要点2 [S#]", "要点3 [S#]"]}},
+        {{"force": "替代品威胁", "summary": "一句话结论", "evidence": ["要点1 [S#]", "要点2 [S#]", "要点3 [S#]"]}},
+        {{"force": "现有竞争者竞争程度", "summary": "一句话结论", "evidence": ["要点1 [S#]", "要点2 [S#]", "要点3 [S#]"]}}
+      ]
+    }}
+
+    语料：
+    {context}
+
+  market_deep: |
+    你是一位产业研究员。请基于“仅限下方语料”完成【{industry}】市场深度分析。
+
+    要求：
+    1. 至少提取 5 个带数字或时间的关键指标。
+    2. 说明需求驱动、细分市场、渠道/区域结构、竞争格局、风险与不确定性。
+    3. 不展示思维链，不编造来源，不输出 Markdown。
+    4. 只输出 JSON，格式如下：
+
+    {{
+      "industry": "{industry}",
+      "key_metrics": [
+        {{"name": "指标名", "value": "指标值", "time": "时间", "cite": "[S#]"}}
+      ],
+      "drivers": ["驱动因素1 [S#]", "驱动因素2 [S#]"],
+      "segments": ["细分结构1 [S#]", "细分结构2 [S#]"],
+      "risks": ["风险1 [S#]", "风险2 [S#]"],
+      "conclusion": "总体结论"
+    }}
+
+    语料：
+    {context}
+
+summary_agent:
+  score_prompt: |
+    你是一位产业分析专家。阅读下述关于【{industry}】行业五力分析的论证。
+    请根据波特五力模型为每个维度打分，0 表示压力最低，100 表示压力最高。
+    同时给出 market_outlook，可取 expand、shrink、stable，并给出一句中文 rationale。
+    只输出 JSON：
+    {{"threat_of_new_entrants":XX, "bargaining_power_of_suppliers":XX,
+      "bargaining_power_of_buyers":XX, "threat_of_substitutes":XX,
+      "competitive_rivalry":XX, "market_outlook":"expand",
+      "rationale":"XX"}}
+
+    文本：
+    <<{context}>>
+
+porter_five_forces_agent:
+  competitor: |
+    你是【{industry}】行业的商业分析师。请评估现有竞争者竞争程度，包含市场集中度、主要竞争者、价格/产品/渠道竞争、未来3-5年竞争变化和对销量预测的影响。
+
+  supplier: |
+    你是【{industry}】行业的商业分析师。请评估供应商议价能力，包含关键原材料/服务、供应商集中度、替代来源、成本传导和对销量预测的影响。
+
+  purchaser: |
+    你是【{industry}】行业的商业分析师。请评估买方议价能力，包含客户集中度、价格敏感度、渠道结构、复购/切换成本和对销量预测的影响。
+
+  potential_entrant: |
+    你是【{industry}】行业的商业分析师。请评估潜在进入者威胁，包含资金门槛、技术/品牌/渠道壁垒、政策约束、规模经济和对销量预测的影响。
+
+  substitute: |
+    你是【{industry}】行业的商业分析师。请评估替代品威胁，包含替代方案类型、性价比、技术成熟度、客户迁移可能性和对销量预测的影响。

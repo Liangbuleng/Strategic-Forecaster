@@ -1,0 +1,10 @@
+accelerate
+peft
+reformer-pytorch
+numpy
+pandas
+scikit-learn
+matplotlib
+tqdm
+openpyxl
+transformers

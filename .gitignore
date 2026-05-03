@@ -1,0 +1,50 @@
+# Python/runtime
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# IDE/local project files
+.idea/
+.vscode/
+
+# Model/download/cache artifacts
+cache/
+Knowledge_base/cache/
+checkpoints/
+**/checkpoints/
+
+# Private datasets and generated data
+_Dataset/data.xlsx
+_Dataset/data_vmd.h5
+_Dataset/rawdata.csv
+_Dataset/nodes_reflect_dict.json
+_Dataset/sensor_graph/
+support/*
+!support/.gitkeep
+
+# Training outputs, model weights, and generated reports
+save/
+CFF/save/
+Base_model/save/
+Base_model/result/
+report_out/
+CFF/report_out/
+CFF/market_report.md
+CFF/market_report.pdf
+*.pth
+*.pt
+*.ckpt
+*.npy
+*.npz
+*.pkl
+*.h5
+*.xlsx
+*.pdf
+
+# Keep public examples/templates
+!examples/*.csv
+!_Config/*.yaml
+!_Dataset/prompt_bank/*.txt

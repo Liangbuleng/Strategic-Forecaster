@@ -1,0 +1,5 @@
+This dataset contains historical sales or demand records for a user's business.
+The first column is date, and every following numeric column is one product,
+SKU, category, region, channel, or other forecastable sales series.
+The task is to predict future values for inventory planning, production
+planning, procurement, replenishment, and sales trend analysis.

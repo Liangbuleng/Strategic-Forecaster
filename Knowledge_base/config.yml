@@ -1,0 +1,7 @@
+data_path: "../data/"
+embedding_model: "sentence-transformers/all-mpnet-base-v2"
+qdrant_url: "http://localhost:6333"
+collection_name: "qdrant"
+chunk_size: 512
+llm_name: "deepseek-r1:7b"
+llm_url: "http://localhost:11434/"
